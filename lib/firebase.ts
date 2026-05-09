@@ -1,18 +1,24 @@
-import { initializeApp } from "firebase/app"
-import { getDatabase, ref, onValue, set } from "firebase/database"
+// Firebase disabled for offline UI demo. Stubs preserve the original API
+// (database, ref, onValue, set) so callers keep compiling without a real
+// connection. Restore the real initializer to re-enable live data.
 
-const firebaseConfig = {
-  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
-  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
-  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
-  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
-  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
-  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
-  databaseURL: process.env.NEXT_PUBLIC_FIREBASE_DATABASE_URL,
+const app = null as unknown as never
+const database = null as unknown as never
+
+function ref(_db: unknown, _path?: string) {
+  return { _path }
 }
 
-// Initialize Firebase
-const app = initializeApp(firebaseConfig)
-const database = getDatabase(app)
+function onValue(
+  _ref: unknown,
+  _onNext: (snapshot: { val: () => unknown }) => void,
+  _onError?: (error: Error) => void,
+) {
+  return () => {}
+}
+
+async function set(_ref: unknown, _value: unknown) {
+  return
+}
 
 export { app, database, ref, onValue, set }
